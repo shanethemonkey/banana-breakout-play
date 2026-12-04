@@ -39,10 +39,10 @@
     var failed = false;
     var buildUrl = "Build";
     var config = {
-      dataUrl: buildUrl + "/BananaBreakout-WebGL.data.unityweb",
-      frameworkUrl: buildUrl + "/BananaBreakout-WebGL.framework.js.unityweb",
-      codeUrl: buildUrl + "/BananaBreakout-WebGL.wasm.unityweb",
-      streamingAssetsUrl: "StreamingAssets",
+      dataUrl: buildUrl + "/BananaBreakout-WebGL-Small.data.unityweb",
+      frameworkUrl: buildUrl + "/BananaBreakout-WebGL-Small.framework.js.unityweb",
+      codeUrl: buildUrl + "/BananaBreakout-WebGL-Small.wasm.unityweb",
+      streamingAssetsUrl: new URL("Bundles/", document.baseURI).href,
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
       productVersion: "0.1.0",
@@ -114,7 +114,7 @@
     }, { passive: false });
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/BananaBreakout-WebGL.loader.js";
+    script.src = buildUrl + "/BananaBreakout-WebGL-Small.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         if (failed) return;
@@ -123,7 +123,10 @@
         label.textContent = pct < 100 ? "Waking the monkeys... " + pct + "%" : "Almost there...";
       }).then(function (instance) {
         unityInstance = instance;
-        if (!failed) loading.hidden = true;
+        if (!failed) {
+          loading.hidden = true;
+          canvas.bbPageReady = true;
+        }
       }).catch(showError);
     };
     script.onerror = function () {
