@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Banana Breakout">
+  <meta name="theme-color" content="#c5e6b3">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Banana Breakout</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <div id="safe-probe" aria-hidden="true"></div>
+  <div id="unity-container">
+    <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
+    <div id="loading">
+      <div id="loading-card">
+        <div id="loading-title">Banana Breakout</div>
+        <div id="loading-track"><div id="loading-fill"></div></div>
+        <div id="loading-label" role="status">Waking the monkeys...</div>
+        <button id="loading-retry" type="button" hidden>Reload game</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    var container = document.getElementById("unity-container");
+    var canvas = document.getElementById("unity-canvas");
+    var loading = document.getElementById("loading");
+    var fill = document.getElementById("loading-fill");
+    var label = document.getElementById("loading-label");
+    var retry = document.getElementById("loading-retry");
+    var unityInstance;
+    var failed = false;
+    var buildUrl = "Build";
+    var config = {
+      dataUrl: buildUrl + "/BananaBreakout-WebGL.data.unityweb",
+      frameworkUrl: buildUrl + "/BananaBreakout-WebGL.framework.js.unityweb",
+      codeUrl: buildUrl + "/BananaBreakout-WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Banana Breakout",
+      productName: "Banana Breakout",
+      productVersion: "0.1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      showBanner: function (message, type) {
+        if (type === "error") showError(message);
+        else console.warn(message);
+      },
+      errorHandler: function (message) {
+        showError(message);
+        return true;
+      }
+    };
+
+    function showError(message) {
+      if (failed) return;
+      failed = true;
+      var reason = String(message);
+      if (/out of memory|allocat|enlarge memory|invalid (typed )?array/i.test(reason)) {
+        label.textContent = "The browser ran out of memory. Close other tabs and reload the game.";
+      } else if (/WebGL 2|WebAssembly support/i.test(reason)) {
+        label.textContent = "This game needs a browser with WebGL 2 and WebAssembly.";
+      } else if (/context lost/i.test(reason)) {
+        label.textContent = "The browser lost the graphics connection. Reload to restart the game.";
+      } else {
+        label.textContent = "The game could not load or continue. Check your connection and reload.";
+      }
+      console.error(reason);
+      document.getElementById("loading-track").hidden = true;
+      retry.hidden = false;
+      loading.hidden = false;
+    }
+
+    retry.addEventListener("click", function () {
+      window.location.reload();
+    });
+    canvas.addEventListener("webglcontextlost", function () {
+      showError("WebGL context lost");
+    });
+
+    // Unity follows the canvas size. Also notify the HUD when Safari's chrome or
+    // safe-area insets change without a corresponding backing-buffer resize.
+    canvas.bbViewportRevision = 0;
+    function viewportChanged() {
+      canvas.bbViewportRevision += 1;
+    }
+    window.addEventListener("resize", viewportChanged);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", viewportChanged);
+    }
+    if (window.ResizeObserver) {
+      var viewportObserver = new ResizeObserver(viewportChanged);
+      viewportObserver.observe(canvas);
+      viewportObserver.observe(document.getElementById("safe-probe"), { box: "border-box" });
+    }
+
+    function block(event) {
+      event.preventDefault();
+    }
+    document.addEventListener("touchmove", block, { passive: false });
+    document.addEventListener("gesturestart", block, { passive: false });
+    document.addEventListener("gesturechange", block, { passive: false });
+    document.addEventListener("dblclick", block);
+    canvas.addEventListener("contextmenu", block);
+    canvas.addEventListener("touchstart", function (event) {
+      // Unity processes the native touch event. Suppress browser mouse synthesis.
+      event.preventDefault();
+      canvas.focus({ preventScroll: true });
+    }, { passive: false });
+
+    var script = document.createElement("script");
+    script.src = buildUrl + "/BananaBreakout-WebGL.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        if (failed) return;
+        var pct = Math.round(100 * progress);
+        fill.style.width = pct + "%";
+        label.textContent = pct < 100 ? "Waking the monkeys... " + pct + "%" : "Almost there...";
+      }).then(function (instance) {
+        unityInstance = instance;
+        if (!failed) loading.hidden = true;
+      }).catch(showError);
+    };
+    script.onerror = function () {
+      showError("The Unity loader could not be downloaded.");
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
