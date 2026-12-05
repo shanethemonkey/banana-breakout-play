@@ -40,10 +40,6 @@ html, body {
   touch-action: none;
 }
 
-#unity-canvas:focus {
-  outline: none;
-}
-
 #safe-probe {
   position: fixed;
   top: 0;
@@ -65,15 +61,8 @@ html, body {
   align-items: center;
   justify-content: center;
   background: linear-gradient(#d7eefb, #f6e3cf 55%, #d7efb8);
-  padding: calc(24px + env(safe-area-inset-top))
-           calc(24px + env(safe-area-inset-right))
-           calc(24px + env(safe-area-inset-bottom))
-           calc(24px + env(safe-area-inset-left));
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
   box-sizing: border-box;
-}
-
-#loading[hidden] {
-  display: none;
 }
 
 #loading-card {
@@ -108,16 +97,4 @@ html, body {
   margin-top: 14px;
   font-size: 20px;
   color: #7a5230;
-}
-
-#loading-retry {
-  min-height: 44px;
-  margin-top: 16px;
-  padding: 0 20px;
-  border: 1px solid #7a5230;
-  border-radius: 8px;
-  background: #fff3d7;
-  color: #54351d;
-  font: 18px "Fredoka", "Trebuchet MS", sans-serif;
-  cursor: pointer;
 }

@@ -9,11 +9,15 @@
   <meta name="apple-mobile-web-app-title" content="Banana Breakout">
   <meta name="theme-color" content="#c5e6b3">
   <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Banana Breakout</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="stylesheet" href="TemplateData/style.css">
+  <!-- banana-breakout build 8e25f71 -->
+  <link rel="manifest" href="manifest.webmanifest?v=8e25f71">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8e25f71">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=8e25f71">
+  <link rel="stylesheet" href="TemplateData/style.css?v=8e25f71">
 </head>
 <body>
   <div id="safe-probe" aria-hidden="true"></div>
@@ -38,14 +42,16 @@
     var unityInstance;
     var failed = false;
     var buildUrl = "Build";
+    var buildVersion = "8e25f71";
+    var cache = "?v=" + buildVersion;
     var config = {
-      dataUrl: buildUrl + "/BananaBreakout-WebGL-Small.data.unityweb",
-      frameworkUrl: buildUrl + "/BananaBreakout-WebGL-Small.framework.js.unityweb",
-      codeUrl: buildUrl + "/BananaBreakout-WebGL-Small.wasm.unityweb",
+      dataUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.data.unityweb" + cache,
+      frameworkUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.framework.js.unityweb" + cache,
+      codeUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.wasm.unityweb" + cache,
       streamingAssetsUrl: new URL("Bundles/", document.baseURI).href,
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
-      productVersion: "0.1.0",
+      productVersion: buildVersion,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       showBanner: function (message, type) {
         if (type === "error") showError(message);
@@ -114,7 +120,7 @@
     }, { passive: false });
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/BananaBreakout-WebGL-Small.loader.js";
+    script.src = buildUrl + "/BananaBreakout-PathStep1-WebGL.loader.js" + cache;
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         if (failed) return;
@@ -125,6 +131,7 @@
         unityInstance = instance;
         if (!failed) {
           loading.hidden = true;
+          loading.style.display = "none";
           canvas.bbPageReady = true;
         }
       }).catch(showError);
