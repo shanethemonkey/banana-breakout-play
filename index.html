@@ -13,11 +13,11 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Banana Breakout</title>
-  <!-- banana-breakout build 8e25f71 -->
-  <link rel="manifest" href="manifest.webmanifest?v=8e25f71">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8e25f71">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=8e25f71">
-  <link rel="stylesheet" href="TemplateData/style.css?v=8e25f71">
+  <!-- banana-breakout build 7fc3887 -->
+  <link rel="manifest" href="manifest.webmanifest?v=7fc3887">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=7fc3887">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=7fc3887">
+  <link rel="stylesheet" href="TemplateData/style.css?v=7fc3887">
 </head>
 <body>
   <div id="safe-probe" aria-hidden="true"></div>
@@ -42,12 +42,12 @@
     var unityInstance;
     var failed = false;
     var buildUrl = "Build";
-    var buildVersion = "8e25f71";
+    var buildVersion = "7fc3887";
     var cache = "?v=" + buildVersion;
     var config = {
-      dataUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.data.unityweb" + cache,
-      frameworkUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.framework.js.unityweb" + cache,
-      codeUrl: buildUrl + "/BananaBreakout-PathStep1-WebGL.wasm.unityweb" + cache,
+      dataUrl: buildUrl + "/BananaBreakout-SpawnButton-WebGL.data.unityweb" + cache,
+      frameworkUrl: buildUrl + "/BananaBreakout-SpawnButton-WebGL.framework.js.unityweb" + cache,
+      codeUrl: buildUrl + "/BananaBreakout-SpawnButton-WebGL.wasm.unityweb" + cache,
       streamingAssetsUrl: new URL("Bundles/", document.baseURI).href,
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
@@ -120,7 +120,7 @@
     }, { passive: false });
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/BananaBreakout-PathStep1-WebGL.loader.js" + cache;
+    script.src = buildUrl + "/BananaBreakout-SpawnButton-WebGL.loader.js" + cache;
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         if (failed) return;
