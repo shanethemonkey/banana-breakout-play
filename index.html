@@ -13,11 +13,11 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Banana Breakout</title>
-  <!-- banana-breakout build d882989 -->
-  <link rel="manifest" href="manifest.webmanifest?v=d882989">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=d882989">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=d882989">
-  <link rel="stylesheet" href="TemplateData/style.css?v=d882989">
+  <!-- banana-breakout build 76a4e66 -->
+  <link rel="manifest" href="manifest.webmanifest?v=76a4e66">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=76a4e66">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=76a4e66">
+  <link rel="stylesheet" href="TemplateData/style.css?v=76a4e66">
 </head>
 <body>
   <div id="safe-probe" aria-hidden="true"></div>
@@ -42,12 +42,12 @@
     var unityInstance;
     var failed = false;
     var buildUrl = "Build";
-    var buildVersion = "d882989";
+    var buildVersion = "76a4e66";
     var cache = "?v=" + buildVersion;
     var config = {
-      dataUrl: buildUrl + "/BananaBreakout-building-scale-ladder-WebGL.data.unityweb" + cache,
-      frameworkUrl: buildUrl + "/BananaBreakout-building-scale-ladder-WebGL.framework.js.unityweb" + cache,
-      codeUrl: buildUrl + "/BananaBreakout-building-scale-ladder-WebGL.wasm.unityweb" + cache,
+      dataUrl: buildUrl + "/BananaBreakout-phone-economy-ladder-WebGL.data.unityweb" + cache,
+      frameworkUrl: buildUrl + "/BananaBreakout-phone-economy-ladder-WebGL.framework.js.unityweb" + cache,
+      codeUrl: buildUrl + "/BananaBreakout-phone-economy-ladder-WebGL.wasm.unityweb" + cache,
       streamingAssetsUrl: new URL("Bundles/", document.baseURI).href,
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
@@ -120,7 +120,7 @@
     }, { passive: false });
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/BananaBreakout-building-scale-ladder-WebGL.loader.js" + cache;
+    script.src = buildUrl + "/BananaBreakout-phone-economy-ladder-WebGL.loader.js" + cache;
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         if (failed) return;
