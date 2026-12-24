@@ -42,7 +42,7 @@
     var unityInstance;
     var failed = false;
     var buildUrl = "Build";
-    var buildVersion = "6477d65";
+    var buildVersion = "5d07c8d";
     var cache = "?v=" + buildVersion;
     var config = {
       dataUrl: buildUrl + "/BananaBreakout-shipping-depot-WebGL.data.unityweb" + cache,
@@ -52,7 +52,7 @@
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
       productVersion: buildVersion,
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner: function (message, type) {
         if (type === "error") showError(message);
         else console.warn(message);
