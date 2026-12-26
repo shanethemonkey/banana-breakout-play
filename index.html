@@ -13,11 +13,11 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Banana Breakout</title>
-  <!-- banana-breakout build adbe957 -->
-  <link rel="manifest" href="manifest.webmanifest?v=adbe957">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=adbe957">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=adbe957">
-  <link rel="stylesheet" href="TemplateData/style.css?v=adbe957">
+  <!-- banana-breakout build 208df58 -->
+  <link rel="manifest" href="manifest.webmanifest?v=208df58">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=208df58">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=208df58">
+  <link rel="stylesheet" href="TemplateData/style.css?v=208df58">
 </head>
 <body>
   <div id="safe-probe" aria-hidden="true"></div>
@@ -42,12 +42,12 @@
     var unityInstance;
     var failed = false;
     var buildUrl = "Build";
-    var buildVersion = "adbe957";
+    var buildVersion = "208df58";
     var cache = "?v=" + buildVersion;
     var config = {
-      dataUrl: buildUrl + "/BananaBreakout-shipping-depot-WebGL.data.unityweb" + cache,
-      frameworkUrl: buildUrl + "/BananaBreakout-shipping-depot-WebGL.framework.js.unityweb" + cache,
-      codeUrl: buildUrl + "/BananaBreakout-shipping-depot-WebGL.wasm.unityweb" + cache,
+      dataUrl: buildUrl + "/BananaBreakout-v2-world-WebGL.data.unityweb" + cache,
+      frameworkUrl: buildUrl + "/BananaBreakout-v2-world-WebGL.framework.js.unityweb" + cache,
+      codeUrl: buildUrl + "/BananaBreakout-v2-world-WebGL.wasm.unityweb" + cache,
       streamingAssetsUrl: new URL("Bundles/", document.baseURI).href,
       companyName: "Banana Breakout",
       productName: "Banana Breakout",
@@ -120,7 +120,7 @@
     }, { passive: false });
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/BananaBreakout-shipping-depot-WebGL.loader.js" + cache;
+    script.src = buildUrl + "/BananaBreakout-v2-world-WebGL.loader.js" + cache;
     script.onload = function () {
       createUnityInstance(canvas, config, function (progress) {
         if (failed) return;
